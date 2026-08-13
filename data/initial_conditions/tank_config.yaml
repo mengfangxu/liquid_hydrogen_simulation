@@ -1,0 +1,11 @@
+# data/initial_conditions/tank_config.yaml
+tank:
+  volume: 10.0                # 总容积 [m³]
+  initial_liquid_volume: 8.0  # 初始液位 [m³] (80%充注)
+  initial_pressure: 100000.0  # 初始压力 [Pa] (1 bar)
+  initial_temperature: 20.0   # 初始温度 [K]
+
+heat_leak: 10.0               # 环境漏热功率 [W]
+
+simulation:
+  dt: 1.0                     # 时间步长 [s]

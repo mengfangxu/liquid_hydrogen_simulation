@@ -28,3 +28,21 @@ def get_enthalpy_vaporization(T: float) -> float:
     h_l = CP.PropsSI('H', 'T', T, 'Q', 0.0, 'Hydrogen')  # 饱和液比焓
     h_v = CP.PropsSI('H', 'T', T, 'Q', 1.0, 'Hydrogen')  # 饱和气比焓
     return h_v - h_l
+
+
+# ---------- M3 新增函数 ----------
+def get_saturated_vapor_density(T: float) -> float:
+    """查询饱和气态密度（Q=1，即纯蒸气）"""
+    return CP.PropsSI('D', 'T', T, 'Q', 1.0, 'Hydrogen')
+
+def get_saturated_liquid_density(T: float) -> float:
+    """查询饱和液态密度（Q=0）"""
+    return CP.PropsSI('D', 'T', T, 'Q', 0.0, 'Hydrogen')
+
+def get_p_from_vapor_density(rho_v: float) -> float:
+    """
+    根据饱和蒸气密度反推压力（核心！）
+    （这里猜测可能用了饱和均质模型，所以要用蒸汽密度反推压力，得到蒸发后的升压结果）
+    原理：饱和状态下，蒸气密度和压力一一对应
+    """
+    return CP.PropsSI('P', 'D', rho_v, 'Q', 1.0, 'Hydrogen')
