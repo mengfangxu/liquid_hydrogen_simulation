@@ -67,6 +67,6 @@ if __name__ == "__main__":
         print(f"错误: 配置文件未找到 -> {config_path}")
         sys.exit(1)
     
-    # 创建仿真器并运行（模拟1小时）
+    # 创建仿真器并运行
     sim = Simulator(config_path)
-    sim.run(total_time=3600.0)  # 3600秒 = 1小时
+    sim.run(total_time=300.0)  

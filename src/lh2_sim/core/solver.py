@@ -98,6 +98,8 @@ class Simulator:
                 
                 # 读取漏热
                 self.Q_leak = config['heat_leak']
+                # 读取电功率
+                self.Q_heater = config['heater_power']
                 
                 # 读取步长
                 self.dt = config['simulation']['dt']
@@ -109,10 +111,13 @@ class Simulator:
     
     def step(self, dt: float) -> bool:
         """
-        单步推进：施加漏热，更新压力和温度
+        单步推进：施加漏热与其他热源，更新压力和温度
         """
+        # 计算总热功率：漏热 + 电加热
+        total_power = self.Q_leak + self.Q_heater
+        
         # 调用状态的热力学更新
-        self.state.apply_heat_leak(dt, self.Q_leak, utils)
+        self.state.apply_heat_leak(dt, total_power, utils)
         
         # 更新时间
         self.state.time += dt

@@ -6,6 +6,7 @@ tank:
   initial_temperature: 20.0   # 初始温度 [K]
 
 heat_leak: 10.0               # 环境漏热功率 [W]
+heater_power: 500.0           # 电加热功率 [W]
 
 simulation:
   dt: 1.0                     # 时间步长 [s]
